@@ -14,3 +14,4 @@
 #Assignment 5
 1. Create an array with 5 values and delete the value at index 2 without using the built-in `del` function. 
 2.WAP to reverse an array without using the built-in `reverse()` function.
+

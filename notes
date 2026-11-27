@@ -1,0 +1,69 @@
+#ITERATOR: used to fetch the data one by one from the collection of data.
+#Functions are iter() and next()
+#Keyword is "iter(Data_value)"
+#Example1:
+'''
+nums=[7,8,9,5]
+it=iter(nums)
+print(next(it))
+print(it.__next__())
+
+'''
+#Example2:
+'''
+class Topten:
+    def __init__(self):
+        self.num=1
+    def __iter__(self):
+        return self
+    def __next__(self):
+        if self.num<=10:
+            val=self.num
+            self.num+=1
+            return val
+        else:
+            raise StopIteration
+values=Topten()
+print(next(values))
+for i in values:
+    print(i)  
+'''
+#GENERATOR: yield is the keyword used to create a generator function. It is used to return the data one by one from the collection of data.
+'''
+Purpose: Generators provide a memory-efficient way to create iterators without the overhead of manually defining __next__ and __iter__ methods.
+Problem: Iterators are useful for fetching values one by one, but manually implementing them requires boilerplate code.
+Function Definition: Use a standard function definition, but replace the return keyword with yield.
+Generator Objects: When a generator function is called, it returns a generator object rather than executing the code immediately.
+Execution: Unlike return which terminates a function, yield pauses function execution and saves the current state.
+Resumption: The function resumes from where it paused whenever the next value is requested (e.g., via next() or a loop).
+Multiple Yields: A single generator function can contain multiple yield statements to produce a sequence of values sequentially.
+Logic: Use a loop (e.g., while) to calculate squares and yield each result iteratively.
+Efficiency: Each value is generated and returned on demand, ensuring only the current value exists in memory.
+WHY TO USE GENERATORS: Memory Efficiency: Essential for processing large datasets (e.g., thousands of database records) because they process items one by one instead of loading the entire dataset into memory.
+'''
+
+#Exception Handling: Generators can be combined with exception handling to manage errors gracefully during iteration.
+'''
+Types of Error : Compile time error, Runtime error, Logical error
+Compile time error: Syntax error, Name error, Type error
+Runtime error: ZeroDivisionError, ValueError, IndexError
+Logical error: The program runs without crashing but produces incorrect results due to flawed logic.
+
+Compile time errors are easy to identify and fix, while runtime errors require careful debugging and testing. 
+Logical errors can be the most challenging to detect, as they may not produce immediate symptoms but can lead to incorrect outcomes.
+
+Types of Statements: Normal and critical statements
+Normal Statements: These are standard operations that the program performs, such as calculations, data processing, and control flow. They are expected to execute without issues under normal conditions.
+Critical Statements: These are operations that are more prone to errors or exceptions, such as file I/O, network communication, or user input handling. Critical statements often require additional error handling to ensure the program can recover gracefully from unexpected situations.    
+
+'''
+#Example of Exception Handling:
+
+a=10
+b=0
+try:
+    print(a/b) #anything written in the try block is considered as a critical statement because it can cause an error.
+except Exception:
+    print("Hey u cannot divide a number by zero")  #so what happens here is that the program will not crash and it will print the message instead of crashing.
+print("Bye")
+
