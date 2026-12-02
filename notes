@@ -58,7 +58,8 @@ Critical Statements: These are operations that are more prone to errors or excep
 
 '''
 #Example of Exception Handling:
-
+#Example 1
+'''
 a=10
 b=0
 try:
@@ -66,4 +67,138 @@ try:
 except Exception:
     print("Hey u cannot divide a number by zero")  #so what happens here is that the program will not crash and it will print the message instead of crashing.
 print("Bye")
+'''
+
+#Example 2
+'''
+a=10
+b=0
+try:
+    print(a/b)
+except Exception as e:  #here we are storing the error in a variable e and then printing it.
+    print("Hey u cannot divide a number by zero",e)  #so what happens here is that the program will not crash and it will print the message instead of crashing but with the error message.
+print("Bye")
+'''
+
+#NOTE: finally block will be executed if we get an error as well as if we don't get an error. It is used to execute the code which is necessary to be executed whether we get an error or not.
+
+#Example 3
+'''
+a=10
+b=0
+try:
+    print("Resource open")
+    print(a/b)
+except Exception as e:  #here we are storing the error in a variable e and then printing it.
+    print("Hey u cannot divide a number by zero",e)  #so what happens here is that the program will not crash and it will print the message instead of crashing but with the error message.
+finally:
+    print("Resource closed")  #this will be executed whether we get an error or not.
+'''
+
+#NOTE: For different types of errors we can use different types of except blocks to handle them separately. This is useful when we want to provide specific error messages or take different actions based on the type of exception encountered.
+
+
+#MULTITHREADING
+'''
+Multi-threading is a programming technique that allows multiple threads to run concurrently within a single process. Each thread represents a separate flow of execution, enabling tasks to be performed in parallel. 
+This can lead to improved performance and responsiveness, especially in applications that involve I/O operations or require concurrent processing.
+TO do multi-threading in python we have to import the threading module. The threading module provides a way to create and manage threads in Python. It allows you to run multiple threads concurrently, enabling parallel execution of tasks within a single program.
+In this we can use multiple threads to perform different tasks simultaneously, which can lead to improved performance and responsiveness in certain scenarios. However, it's important to note that Python's Global Interpreter Lock (GIL) can limit the effectiveness of multi-threading for CPU-bound tasks, as only one thread can execute Python bytecode at a time. For CPU-bound tasks, multi-processing may be a better approach.
+'''
+
+#Example of Multi-threading:
+#Example 1 creating threads by extending the Thread class:
+
+'''
+from threading import Thread
+from time import sleep
+class Hello(Thread):
+    def run (self):
+        for i in range(5):
+            print("Hello")
+            sleep(1)  #adding sleep to see the interleaving of output more clearly
+
+class Hi(Thread):
+    def run(self):
+        for i in range(5):
+            print("Hi")
+            sleep(1)  #adding sleep to see the interleaving of output more clearly
+
+t1=Hello()
+t2=Hi()
+
+#threads will run simultaneously and the output will be interleaved, meaning that the order of "Hello" and "Hi" may vary each time the program is run. This is because the threads are running concurrently and the operating system's scheduler determines when each thread gets to run.
+t1.start()
+sleep(0.2)  #adding a slight delay to see the interleaving of output more clearly
+t2.start()
+
+t1.join()  #waits for t1 to finish before proceeding
+t2.join()  #waits for t2 to finish before proceeding
+print("Bye")  #this will be printed after both threads have completed their execution
+
+'''
+
+#FILE HANDLING
+'''
+File handling in Python refers to the process of creating, reading, writing, and manipulating files using Python's built-in functions and methods. It allows you to work with files on your computer's file system, enabling you to store and retrieve data persistently.
+This is used to open an external file and perform operations on it. The file can be of any type like text file, binary file, etc. Python provides several built-in functions and methods to handle files, making it easy to work with them.
+'''
+
+#Example of File Handling:
+'''
+f=open('MyData', 'r') #this will open the file in read mode. If the file does not exist, it will raise a FileNotFoundError.
+#print(f.read()) #this will read the entire content of the file and print it. If the file is large, it may take some time to read the entire content.
+print(f.readline(),end="#") #this will read the first line of the file.
+print(f.readlines()) #this will read all the lines of the file and return them as a list. Each line will be an element in the list.
+f.close() #this will close the file after reading it. It is important to close the file to free up system resources.
+
+f1=open('TEXT_WRITE_FILE', 'w') #this will open the file in write mode. If the file does not exist, it will create a new file. If the file already exists, it will overwrite the existing content.
+f1.write("Hello World\n") #this will write the string "Hello World" to the file. The \n is used to add a new line after the string.
+f1.write("This is a test file.\n") #this will write the string 
+#This is a test file." to the file. The \n is used to add a new line after the string.
+f1.close() #this will close the file after writing to it.
+
+f1=open('TEXT_WRITE_FILE', 'a') #this will open the file in append mode. If the file does not exist, it will create a new file. If the file already exists, it will append the new content to the existing content.
+f1.write("This is an appended line.\n") #this will append the string "This is an appended line." to the file. The \n is used to add a new line after the string.
+f1.close() #this will close the file after appending to it.
+
+'''
+
+#EXAMPLE OF COYPING DATA FROM ONE FILE TO ANOTHER FILE:
+'''
+f=open('MyData', 'r') #this will open the file in read mode. If the file does not exist, it will raise a FileNotFoundError.
+f1=open('TEXT_WRITE_FILE', 'w') #this will open the file in write mode. If the file does not exist, it will create a new file. If the file already exists, it will overwrite the existing content.
+
+for data in f: #this will iterate through each line of the file f.
+    f1.write(data) #this will write the data to the file f1.
+f.close() #this will close the file f after reading it.
+f1.close() #this will close the file f1 after writing to it.    
+'''
+
+#EXAMPLE OF READING AND WRITING BINARY FILES:
+'''
+pic=open('MYIMAGE.png', 'rb')
+pic1=open('MYPIC.png', 'wb')
+for i in pic:
+    pic1.write(i)
+'''
+
+#COMMENTS
+'''
+Comments in python are used to explain the code and make it more readable. They are ignored by the Python interpreter and do not affect the execution of the program. Comments can be single-line or multi-line.
+Single-line comments: These comments start with a hash symbol (#) and continue until the end of
+the line. They are used for brief explanations or notes about specific lines of code.
+Multi-line comments: These comments are enclosed within triple quotes (''' or """) and can span multiple lines. They are used for more detailed explanations or documentation of code blocks, functions, or classes.
+"""
+
+#IS python compiled or interpreted?
+#both as per the youtuber-Telusko, python is both compiled and interpreted. Python code is first compiled into bytecode, which is a lower-level, platform-independent representation of the source code. This bytecode is then executed by the Python interpreter, which translates it into machine code that can be run on the specific hardware.
+#Python is an interpreted language. This means that the code is executed line by line at runtime, rather than being compiled into machine code beforehand.
+#both compiled and interpreted languages have their own advantages and use cases. Compiled languages often offer better performance, while interpreted languages provide greater flexibility and ease of development. Python's interpreted nature makes it particularly well-suited for rapid development, scripting, and prototyping.
+
+#LINEAR SEARCH USING PYTHON
+'''
+Linear search is a simple search algorithm that checks each element in a list sequentially until the desired element is found or the end of the list is reached. It is also known as sequential search. The time complexity of linear search is O(n), where n is the number of elements in the list.
+Learn search in python is a fundamental concept in computer science and programming. It involves finding a specific element or value within a collection of data, such as a list, array, or string. Python provides various methods and techniques to perform searches efficiently.
+'''
 
